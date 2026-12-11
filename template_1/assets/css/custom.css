@@ -470,6 +470,17 @@ main a:not(.btn):not(.btn-ghost):active {
     margin-bottom: 0;
 }
 
+@media (max-width: 767px) {
+    .ld10-board {
+        grid-template-columns: 1fr;
+    }
+
+    .ld10-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+}
+
 /* LD10: papildomos CSS animacijos */
 #services.services {
     background: linear-gradient(125deg, #141f26, #173d58, #332750, #141f26);
@@ -522,4 +533,47 @@ main a:not(.btn):not(.btn-ghost):active {
     .ld10-triangle {
         animation: none;
     }
+}
+
+/* LD11: kontaktų forma */
+#contactForm label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+#contactForm .form-control[aria-invalid="true"] {
+    border-color: #ff9393;
+}
+
+#contactForm .form-error {
+    display: block;
+    color: #ff9393;
+    font-size: .875rem;
+}
+
+#contactForm #clearBtn {
+    background-color: #325264;
+}
+
+#contactForm #sendBtn:disabled {
+    opacity: .5;
+}
+
+#formResult:not(:empty),
+#averageResult:not(:empty) {
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid #325264;
+    border-radius: 8px;
+    white-space: pre-line;
+}
+
+/* LD12: įgūdžių būsenų valdikliai */
+.ld10-card select {
+    max-width: 100%;
+    padding: 4px 8px;
+    color: var(--default-color);
+    background-color: var(--surface-color);
+    border: 1px solid #325264;
+    border-radius: 6px;
 }
