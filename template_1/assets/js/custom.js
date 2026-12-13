@@ -34,6 +34,9 @@ if (contactForm) {
   function fieldError(field) {
     if (field.validity.badInput) return "Įveskite sveikąjį skaičių nuo 1 iki 10.";
     if (!field.value.trim()) return "Laukas negali būti tuščias.";
+    if ((field.id === "vardas" || field.id === "pavarde") && /\p{Decimal_Number}/u.test(field.value)) {
+      return "Šiame lauke negali būti skaitmenų.";
+    }
     if (field.id === "telefonas" && !/^\+370 6\d{2} \d{5}$/.test(field.value)) {
       return "Įveskite numerį formatu +370 6xx xxxxx.";
     }
